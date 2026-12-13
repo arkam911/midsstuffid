@@ -1,0 +1,3794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midstuff — One-of-a-Kind Reworked Thrift Shirts</title>
+  <meta name="description" content="Boxy long- and short-sleeve shirts reworked from thrift finds—clean proportions, fresh details, and small-batch character for everyday rotation." />
+
+  <!-- ========== BAGIAN HTML: GOOGLE FONTS ========== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========== BAGIAN CSS: RESET & VARIABEL ========== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #FBF3EA;
+      --maroon: #8B1E1E;
+      --maroon-dark: #6E1616;
+      --navy: #1F3A4D;
+      --black: #141414;
+      --white: #FFFFFF;
+      --gray: #6B6560;
+      --gray-soft: #9A8F84;
+      --border: #E6D9C9;
+      --shadow: 0 6px 24px rgba(31, 58, 77, 0.08);
+      --shadow-hover: 0 14px 38px rgba(31, 58, 77, 0.16);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-title: "Zilla Slab", Georgia, serif;
+      --font-body: "Asap", "Segoe UI", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-title);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--navy);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ========== BAGIAN CSS: UTILITAS ========== */
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+
+    .section-head .sub {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .arrow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--maroon);
+      background: none;
+      border: none;
+      padding: 2px 0;
+      transition: gap 0.22s ease, color 0.22s ease;
+    }
+
+    .arrow-link .arrow-line {
+      display: inline-block;
+      width: 42px;
+      height: 1.5px;
+      background: currentColor;
+      transition: width 0.22s ease;
+    }
+
+    .arrow-link:hover {
+      color: var(--maroon-dark);
+      gap: 14px;
+    }
+
+    .arrow-link:hover .arrow-line {
+      width: 52px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      border: 1.5px solid transparent;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--maroon);
+      color: var(--cream);
+      box-shadow: 0 4px 14px rgba(139, 30, 30, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--maroon-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(139, 30, 30, 0.38);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--maroon);
+      border-color: var(--maroon);
+    }
+
+    .btn-outline:hover {
+      background: var(--maroon);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .btn-dark:hover {
+      background: #162c3b;
+      transform: translateY(-2px);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ========== BAGIAN CSS: PLACEHOLDER GAMBAR ========== */
+    .ph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #EFE3D3;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-sm);
+      color: #8A7B6A;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 10px;
+      word-break: break-word;
+      line-height: 1.3;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+
+    .ph.loaded {
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    /* ========== BAGIAN CSS: ANNOUNCEMENT BAR ========== */
+    .announce {
+      background: var(--black);
+      color: var(--cream);
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      position: relative;
+      z-index: 60;
+    }
+
+    .announce:hover {
+      background: #232323;
+    }
+
+    .announce strong {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 700;
+    }
+
+    /* ========== BAGIAN CSS: HEADER / NAVBAR ========== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 243, 234, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 24px;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Logo header: latar putih, mix-blend-mode multiply */
+    .brand-logo.header-logo {
+      background: var(--white);
+      mix-blend-mode: multiply;
+      border: 1px solid var(--border);
+    }
+
+    .brand-logo .ph {
+      border: none;
+      background: transparent;
+      font-size: 0.5rem;
+      padding: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 6px;
+    }
+
+    .nav-menu a {
+      display: inline-block;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+      background: none;
+      border: none;
+    }
+
+    .nav-menu a:hover {
+      background: rgba(139, 30, 30, 0.08);
+      color: var(--maroon);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 170px;
+      padding: 9px 36px 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.83rem;
+      color: var(--navy);
+      outline: none;
+      transition: width 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #A8998A;
+    }
+
+    .search-input:focus {
+      width: 230px;
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(139, 30, 30, 0.1);
+    }
+
+    .search-btn {
+      position: absolute;
+      right: 5px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      transition: background 0.2s ease;
+    }
+
+    .search-btn:hover {
+      background: rgba(139, 30, 30, 0.1);
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--navy);
+      transition: background 0.2s ease, color 0.2s ease;
+      background: none;
+      border: none;
+    }
+
+    .icon-btn:hover {
+      background: rgba(139, 30, 30, 0.08);
+      color: var(--maroon);
+    }
+
+    .icon-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 1px;
+      right: 0;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--maroon);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .badge.hidden {
+      display: none;
+    }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      background: none;
+      border: none;
+    }
+
+    .hamburger:hover {
+      background: rgba(139, 30, 30, 0.08);
+    }
+
+    /* ========== BAGIAN CSS: MOBILE DRAWER NAV ========== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 20, 20, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .mobile-nav.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(320px, 86vw);
+      height: 100%;
+      background: var(--cream);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      border-left: 1px solid var(--border);
+    }
+
+    .mobile-nav.open .mobile-nav-panel {
+      transform: translateX(0);
+    }
+
+    .mobile-nav-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .mobile-nav-head .brand-name {
+      font-size: 1.3rem;
+    }
+
+    .mobile-nav a {
+      padding: 13px 6px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--maroon);
+      padding-left: 12px;
+    }
+
+    .mobile-search {
+      margin: 14px 0;
+      position: relative;
+    }
+
+    .mobile-search input {
+      width: 100%;
+      padding: 12px 42px 12px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .mobile-search input:focus {
+      border-color: var(--maroon);
+    }
+
+    .mobile-search .search-btn {
+      right: 8px;
+      width: 32px;
+      height: 32px;
+    }
+
+    /* ========== BAGIAN CSS: HERO ========== */
+    .hero {
+      padding: 46px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .hero-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-left {
+      justify-content: center;
+    }
+
+    .hero-slogan {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-slogan em {
+      font-style: italic;
+      color: var(--maroon);
+      display: block;
+    }
+
+    .hero-desc {
+      color: var(--gray);
+      font-size: 0.94rem;
+      max-width: 330px;
+    }
+
+    .hero-small {
+      width: 100%;
+      max-width: 210px;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-center {
+      position: relative;
+      justify-content: center;
+    }
+
+    .hero-main {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: #f2e6d7;
+      isolation: isolate;
+    }
+
+    /* Bulatan warna blur di belakang model */
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 120, 120, 0.55), rgba(139, 30, 30, 0.15) 60%, transparent 72%);
+      filter: blur(28px);
+      top: 12%;
+      left: 11%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-main .ph {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+    }
+
+    .hero-right {
+      justify-content: space-between;
+    }
+
+    .hero-right-note {
+      font-family: var(--font-title);
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      color: var(--maroon);
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .hero-right-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-right-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tagline {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Dekorasi klip kertas & pita kotak-katik */
+    .deco-clip {
+      position: absolute;
+      width: 30px;
+      height: 60px;
+      border: 3px solid #B9A88F;
+      border-radius: 12px 12px 4px 4px;
+      top: -14px;
+      left: 26px;
+      z-index: 3;
+      pointer-events: none;
+      transform: rotate(-6deg);
+      opacity: 0.75;
+    }
+
+    .deco-clip::after {
+      content: "";
+      position: absolute;
+      inset: 6px 6px 12px 6px;
+      border: 3px solid #B9A88F;
+      border-radius: 8px 8px 3px 3px;
+    }
+
+    .deco-tape {
+      position: absolute;
+      width: 78px;
+      height: 26px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(139, 30, 30, 0.22),
+        rgba(139, 30, 30, 0.22) 6px,
+        rgba(251, 243, 234, 0.9) 6px,
+        rgba(251, 243, 234, 0.9) 12px
+      );
+      border: 1px solid rgba(139, 30, 30, 0.2);
+      transform: rotate(-4deg);
+      z-index: 4;
+      pointer-events: none;
+      top: 10px;
+      right: 18px;
+    }
+
+    /* ========== BAGIAN CSS: PRODUCT CARDS ========== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-media {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #f2e6d7;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .product-media .ph {
+      border: none;
+      border-radius: 0;
+    }
+
+    .product-wish {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(251, 243, 234, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+      z-index: 3;
+      border: none;
+    }
+
+    .product-wish:hover {
+      background: var(--white);
+      transform: scale(1.08);
+    }
+
+    .product-wish.active {
+      background: var(--maroon);
+      color: var(--cream);
+    }
+
+    .product-wish svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .sold-tag {
+      position: absolute;
+      inset: 0;
+      background: rgba(31, 58, 77, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .sold-tag span {
+      background: var(--cream);
+      color: var(--maroon);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      padding: 8px 22px;
+      border-radius: 999px;
+      transform: rotate(-8deg);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-body {
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-grow: 1;
+    }
+
+    .product-name {
+      font-family: var(--font-title);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+
+    .product-size {
+      font-size: 0.75rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .product-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .product-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--maroon);
+      white-space: nowrap;
+    }
+
+    .mini-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--maroon);
+      color: var(--maroon);
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover {
+      background: var(--maroon);
+      color: var(--cream);
+    }
+
+    .mini-btn:disabled {
+      border-color: var(--gray-soft);
+      color: var(--gray-soft);
+      cursor: not-allowed;
+      background: none;
+    }
+
+    /* ========== BAGIAN CSS: STORY SECTION ========== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .story-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+      position: relative;
+    }
+
+    .story-collage .photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .story-collage .photo:nth-child(2) {
+      margin-top: 36px;
+    }
+
+    .story-text h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 16px;
+    }
+
+    .story-text p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      max-width: 480px;
+    }
+
+    .story-text .arrow-link {
+      margin-top: 6px;
+    }
+
+    /* ========== BAGIAN CSS: NEW DROP ========== */
+    .newdrop-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .newdrop-main {
+      position: relative;
+      width: 100%;
+      min-height: 380px;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .newdrop-side {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: space-between;
+    }
+
+    .newdrop-look {
+      position: relative;
+      width: 100%;
+      flex-grow: 1;
+      min-height: 220px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .newdrop-look-label {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: var(--maroon);
+      color: var(--cream);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      padding: 6px 18px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .newdrop-side .arrow-link {
+      align-self: flex-start;
+      font-size: 1rem;
+    }
+
+    /* ========== BAGIAN CSS: COMMUNITY ========== */
+    .community-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .community-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .community-photos .photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .community-photos .photo:nth-child(2) {
+      margin-top: 30px;
+    }
+
+    .community-text h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 16px;
+    }
+
+    .community-text p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      max-width: 430px;
+    }
+
+    /* ========== BAGIAN CSS: FOOTER ========== */
+    .footer {
+      background: var(--black);
+      color: #DCD3C8;
+      padding: 56px 0 26px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(3, 1fr);
+      gap: 34px;
+      padding-bottom: 38px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    /* Logo footer: filter invert + mix-blend-mode screen */
+    .footer-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: invert(1);
+      mix-blend-mode: screen;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .footer-logo .ph {
+      border: none;
+      background: transparent;
+      color: #9a8b7a;
+      font-size: 0.5rem;
+      padding: 2px;
+    }
+
+    .footer-brand .brand-name {
+      color: var(--cream);
+      font-size: 1.5rem;
+    }
+
+    .footer-slogan {
+      font-size: 0.8rem;
+      color: #A2968A;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .footer-contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #C9BFB3;
+      transition: color 0.2s ease;
+    }
+
+    .footer-contact a:hover {
+      color: var(--cream);
+    }
+
+    .footer-col h4 {
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-col button {
+      font-size: 0.86rem;
+      color: #A2968A;
+      text-align: left;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+      padding: 0;
+      background: none;
+      border: none;
+    }
+
+    .footer-col button:hover {
+      color: var(--cream);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: #8A7B6A;
+    }
+
+    /* ========== BAGIAN CSS: CART PANEL ========== */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 20, 20, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(430px, 94vw);
+      height: 100%;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .cart-overlay.open .cart-panel {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-head h3 {
+      font-size: 1.25rem;
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      transition: background 0.2s ease, color 0.2s ease;
+      background: none;
+      border: none;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: rgba(139, 30, 30, 0.1);
+      color: var(--maroon);
+    }
+
+    .close-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.92rem;
+      padding: 40px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      align-items: center;
+    }
+
+    .cart-item-img {
+      width: 66px;
+      height: 88px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #f2e6d7;
+    }
+
+    .cart-item-img .ph {
+      border: none;
+      font-size: 0.55rem;
+      padding: 3px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-meta {
+      font-size: 0.72rem;
+      color: var(--gray);
+    }
+
+    .cart-item-price {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--maroon);
+    }
+
+    .remove-item {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      transition: background 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
+      background: none;
+      border: none;
+    }
+
+    .remove-item:hover {
+      background: rgba(139, 30, 30, 0.1);
+      color: var(--maroon);
+    }
+
+    .remove-item svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .cart-foot {
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--gray);
+    }
+
+    .summary-row.discount {
+      color: #2E7D32;
+      font-weight: 600;
+    }
+
+    .summary-row.total {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      margin-top: 4px;
+    }
+
+    .summary-row.total span:last-child {
+      color: var(--maroon);
+    }
+
+    /* ========== BAGIAN CSS: WISHLIST PANEL ========== */
+    .wishlist-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 20, 20, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .wishlist-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .wishlist-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(430px, 94vw);
+      height: 100%;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .wishlist-overlay.open .wishlist-panel {
+      transform: translateX(0);
+    }
+
+    /* ========== BAGIAN CSS: MODAL UMUM ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(20, 20, 20, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: var(--cream);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(18px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      margin: auto;
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-box.wide {
+      max-width: 980px;
+    }
+
+    .modal-box.narrow {
+      max-width: 540px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(251, 243, 234, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      z-index: 5;
+      transition: background 0.2s ease, color 0.2s ease;
+      border: 1px solid var(--border);
+    }
+
+    .modal-close:hover {
+      background: var(--white);
+      color: var(--maroon);
+    }
+
+    .modal-close svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .modal-pad {
+      padding: 30px 28px;
+    }
+
+    .modal-pad h2 {
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      padding-right: 40px;
+    }
+
+    .modal-pad p {
+      color: var(--gray);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    /* ========== BAGIAN CSS: PRODUCT DETAIL MODAL ========== */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      padding: 28px;
+    }
+
+    .detail-media {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f2e6d7;
+      position: relative;
+    }
+
+    .detail-media .ph {
+      border: none;
+    }
+
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 14px;
+    }
+
+    .detail-info h2 {
+      font-size: 1.5rem;
+      padding-right: 20px;
+    }
+
+    .detail-price {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--maroon);
+    }
+
+    .detail-desc {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(139, 30, 30, 0.08);
+      color: var(--maroon);
+      border: 1px solid rgba(139, 30, 30, 0.2);
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .detail-actions .row {
+      display: flex;
+      gap: 9px;
+    }
+
+    .detail-actions .row .btn {
+      flex: 1;
+    }
+
+    .size-chart {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      font-size: 0.8rem;
+    }
+
+    .size-chart summary {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.7);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .size-chart summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .size-chart summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      color: var(--maroon);
+    }
+
+    .size-chart[open] summary::after {
+      content: "–";
+    }
+
+    .size-chart table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .size-chart th,
+    .size-chart td {
+      padding: 7px 12px;
+      text-align: left;
+      border-top: 1px solid var(--border);
+    }
+
+    .size-chart th {
+      background: rgba(255, 255, 255, 0.5);
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .size-chart td {
+      color: var(--gray);
+    }
+
+    /* ========== BAGIAN CSS: SEE MORE MODAL (FILTER) ========== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .filter-bar label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gray);
+    }
+
+    .filter-bar select {
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-bar select:focus {
+      border-color: var(--maroon);
+    }
+
+    .see-more-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .search-msg {
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.92rem;
+      padding: 34px 10px;
+    }
+
+    /* ========== BAGIAN CSS: CHECKOUT MODAL ========== */
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(139, 30, 30, 0.1);
+    }
+
+    .field .err {
+      color: #C62828;
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-height: 14px;
+      display: none;
+    }
+
+    .field.invalid input,
+    .field.invalid textarea,
+    .field.invalid select {
+      border-color: #C62828;
+    }
+
+    .field.invalid .err {
+      display: block;
+    }
+
+    .checkout-summary {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-top: 4px;
+    }
+
+    .checkout-summary .summary-row {
+      font-size: 0.84rem;
+      padding: 3px 0;
+    }
+
+    .checkout-summary .summary-row.total {
+      font-size: 1rem;
+      padding-top: 8px;
+      margin-top: 4px;
+    }
+
+    .checkout-note {
+      font-size: 0.76rem;
+      color: var(--gray-soft);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 40px 28px;
+    }
+
+    .success-box .check-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #2E7D32;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      color: var(--white);
+    }
+
+    .success-box h2 {
+      margin-bottom: 10px;
+    }
+
+    .success-box p {
+      color: var(--gray);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .success-box .order-id {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--maroon);
+      background: rgba(139, 30, 30, 0.08);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin: 6px 0 16px;
+      font-size: 0.86rem;
+    }
+
+    .success-box .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-width: 340px;
+      margin: 12px auto 0;
+    }
+
+    /* ========== BAGIAN CSS: TOAST NOTIFICATION ========== */
+    .toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+      width: max-content;
+      max-width: 92vw;
+    }
+
+    .toast {
+      background: var(--navy);
+      color: var(--cream);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: auto;
+    }
+
+    .toast.maroon {
+      background: var(--maroon);
+    }
+
+    .toast.green {
+      background: #2E7D32;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ========== BAGIAN CSS: SIGNUP MODAL (PROMO) ========== */
+    .signup-highlight {
+      background: rgba(139, 30, 30, 0.08);
+      border: 1.5px dashed rgba(139, 30, 30, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--maroon);
+      font-weight: 600;
+      margin: 12px 0;
+    }
+
+    /* ========== BAGIAN CSS: RESPONSIVE ========== */
+    @media (max-width: 1080px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1.2fr;
+      }
+
+      .hero-right {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .hero-right-note {
+        flex: 1;
+      }
+
+      .hero-right-bottom {
+        flex: 1;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .hero-right-photo {
+        max-width: 200px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .see-more-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-actions .search-wrap {
+        display: none;
+      }
+
+      .mobile-nav {
+        display: block;
+      }
+
+      .story-grid,
+      .community-grid,
+      .newdrop-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .newdrop-main {
+        min-height: 300px;
+      }
+
+      .newdrop-look {
+        min-height: 200px;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+
+      .detail-info {
+        padding-right: 0;
+      }
+
+      .detail-media {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .hero {
+        padding: 34px 0 42px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-center {
+        order: -1;
+      }
+
+      .hero-main {
+        max-width: 380px;
+        margin: 0 auto;
+      }
+
+      .hero-slogan {
+        font-size: 2.1rem;
+      }
+
+      .hero-left,
+      .hero-right {
+        align-items: flex-start;
+      }
+
+      .hero-right {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-right-bottom {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-right-photo {
+        max-width: none;
+      }
+
+      .hero-small {
+        max-width: 200px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .product-body {
+        padding: 10px 11px 14px;
+      }
+
+      .product-name {
+        font-size: 0.88rem;
+      }
+
+      .product-price {
+        font-size: 0.85rem;
+      }
+
+      .mini-btn {
+        font-size: 0.64rem;
+        padding: 6px 9px;
+      }
+
+      .product-wish {
+        width: 30px;
+        height: 30px;
+        top: 7px;
+        right: 7px;
+      }
+
+      .product-wish svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .see-more-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .modal-pad {
+        padding: 24px 20px;
+      }
+
+      .detail-grid {
+        padding: 20px 18px;
+      }
+
+      .detail-actions .row {
+        flex-direction: column;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-form input {
+        min-width: 0;
+      }
+
+      .modal-box {
+        max-height: 94vh;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .see-more-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== BAGIAN HTML: ANNOUNCEMENT BAR ========== -->
+  <div class="announce" id="announceBar" role="button" tabindex="0" aria-label="Sign up and get 20% off your first order">
+    Sign up and get <strong>20% off</strong> your first order
+  </div>
+
+  <!-- ========== BAGIAN HTML: HEADER / NAVBAR ========== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#hero" class="brand" aria-label="Midstuff home">
+        <div class="brand-logo header-logo" data-img="logo.jpeg" data-alt="Midstuff logo"></div>
+        <span class="brand-name">Midstuff</span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <a href="#hero" data-scroll>Home</a>
+        <a href="#browse-finds" data-scroll>Browse Finds</a>
+        <a href="#collections" data-scroll>Collections</a>
+        <a href="#store" data-scroll>Store</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <input type="search" class="search-input" id="searchInput" placeholder="Search shirts…" aria-label="Search products" autocomplete="off" />
+          <button class="search-btn" id="searchBtn" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+        </div>
+
+        <button class="icon-btn" id="wishlistBtn" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="badge hidden" id="wishlistBadge">0</span>
+        </button>
+
+        <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="badge hidden" id="cartBadge">0</span>
+        </button>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== BAGIAN HTML: MOBILE NAV DRAWER ========== -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-head">
+        <span class="brand-name">Midstuff</span>
+        <button class="close-btn" id="mobileNavClose" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <a href="#hero" data-scroll data-close-mobile>Home</a>
+      <a href="#browse-finds" data-scroll data-close-mobile>Browse Finds</a>
+      <a href="#collections" data-scroll data-close-mobile>Collections</a>
+      <a href="#store" data-scroll data-close-mobile>Store</a>
+      <div class="mobile-search">
+        <input type="search" id="mobileSearchInput" placeholder="Search shirts…" aria-label="Search products" autocomplete="off" />
+        <button class="search-btn" id="mobileSearchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+      </div>
+      <a href="#wishlist" data-open-wishlist>Wishlist</a>
+      <a href="#cart" data-open-cart>Cart</a>
+    </div>
+  </div>
+
+  <!-- ========== BAGIAN HTML: HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-col hero-left">
+          <h1 class="hero-slogan">One-of-a-kind <em>reworked</em> thrift</h1>
+          <p class="hero-desc">Boxy long- and short-sleeve shirts reworked from thrift finds—clean proportions, fresh details, and small-batch character for everyday rotation.</p>
+          <div class="hero-small" data-img="hero-kiri.jpeg" data-alt="Reworked shirt detail"></div>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-scroll data-target="#browse-finds">Explore More</button>
+          </div>
+        </div>
+
+        <div class="hero-col hero-center">
+          <div class="hero-main">
+            <span class="deco-clip" aria-hidden="true"></span>
+            <span class="deco-tape" aria-hidden="true"></span>
+            <div class="ph" data-img="hero-model.jpeg" data-alt="Midstuff model wearing a reworked shirt"></div>
+          </div>
+        </div>
+
+        <div class="hero-col hero-right">
+          <p class="hero-right-note">Reworked thrift shirts, just for you — each one made once and never again.</p>
+          <div class="hero-right-bottom">
+            <div class="hero-right-photo" data-img="hero-kanan.jpeg" data-alt="Folded reworked shirts"></div>
+            <p class="hero-tagline">Small-batch, hand-finished, and ready for everyday rotation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BAGIAN HTML: LAYER PRODUK 1 — BOXY FIT REWORK ========== -->
+  <section class="section" id="browse-finds">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Boxy Fit Rework</h2>
+          <p class="sub">Best sellers — a mixed rotation of short- and long-sleeve boxy silhouettes.</p>
+        </div>
+        <button class="arrow-link" data-seemore="boxy">
+          See more <span class="arrow-line" aria-hidden="true"></span><span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="product-grid" id="grid-boxy"></div>
+    </div>
+  </section>
+
+  <!-- ========== BAGIAN HTML: LAYER PRODUK 2 — SHORT SLEEVE ========== -->
+  <section class="section" id="collections">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Short Sleeve Boxy Rework</h2>
+          <p class="sub">Airy short-sleeve cuts for warmer days, reworked with fresh details.</p>
+        </div>
+        <button class="arrow-link" data-seemore="short">
+          See more <span class="arrow-line" aria-hidden="true"></span><span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="product-grid" id="grid-short"></div>
+    </div>
+  </section>
+
+  <!-- ========== BAGIAN HTML: LAYER PRODUK 3 — LONG SLEEVE ========== -->
+  <section class="section" id="store">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Long Sleeve Boxy Rework</h2>
+          <p class="sub">Structured long-sleeve boxy shirts with an easy everyday fit.</p>
+        </div>
+        <button class="arrow-link" data-seemore="long">
+          See more <span class="arrow-line" aria-hidden="true"></span><span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="product-grid" id="grid-long"></div>
+    </div>
+  </section>
+
+  <!-- ========== BAGIAN HTML: STORY / ABOUT US ========== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-collage">
+          <div class="photo" data-img="story-1.jpeg" data-alt="Thrift sourcing and rework detail"></div>
+          <div class="photo" data-img="story-2.jpeg" data-alt="Reworked shirt on the worktable"></div>
+        </div>
+        <div class="story-text">
+          <h2>Every thrifted piece carries a story</h2>
+          <p>Midstuff takes preloved shirts and reworks them into structured boxy silhouettes with long and short sleeves. Every piece starts with existing garments, giving quality fabrics a second life through thoughtful adjustments, creative detailing, and an easy everyday fit.</p>
+          <p>Because each shirt is sourced and reworked one at a time, no two pieces are exactly the same. When it's gone, it's gone.</p>
+          <button class="arrow-link" data-modal="about">
+            Learn more <span class="arrow-line" aria-hidden="true"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BAGIAN HTML: NEW DROP ========== -->
+  <section class="section" id="new-drop">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>New Drop</h2>
+          <p class="sub">Fresh from the worktable — one-of-one reworks, just added.</p>
+        </div>
+      </div>
+      <div class="newdrop-grid">
+        <div class="newdrop-main" data-img="newdrop-model.jpeg" data-alt="New drop model look"></div>
+        <div class="newdrop-side">
+          <div class="newdrop-look" data-img="newdrop-look.jpeg" data-alt="New drop look detail">
+            <span class="newdrop-look-label">LOOK</span>
+          </div>
+          <button class="arrow-link" data-modal="newdrop">
+            See more <span class="arrow-line" aria-hidden="true"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BAGIAN HTML: COMMUNITY & OFFLINE STORE ========== -->
+  <section class="section" id="community">
+    <div class="container">
+      <div class="community-grid">
+        <div class="community-photos">
+          <div class="photo" data-img="komunitas-1.jpeg" data-alt="Midstuff community meetup"></div>
+          <div class="photo" data-img="komunitas-2.jpeg" data-alt="Offline store sale rack"></div>
+        </div>
+        <div class="community-text">
+          <h2>Join Our Community And Offline Store Sale</h2>
+          <p>Meet fellow thrift lovers, preview new reworks before they go online, and shop small-batch pieces in person at our pop-up store sales. Follow along for dates and locations.</p>
+          <button class="arrow-link" data-modal="community">
+            Learn more <span class="arrow-line" aria-hidden="true"></span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BAGIAN HTML: FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo" data-img="logo.jpeg" data-alt="Midstuff logo"></div>
+          <span class="brand-name">Midstuff</span>
+          <span class="footer-slogan">one-of-a-kind / reworked</span>
+          <div class="footer-contact">
+            <a href="#" data-wa-link>WhatsApp: <span data-wa-number></span></a>
+            <a href="#" data-mail-link>Email: <span data-mail></span></a>
+            <a href="#" data-ig-link target="_blank" rel="noopener">Instagram: <span data-ig></span></a>
+            <a href="#" data-tiktok-link target="_blank" rel="noopener">TikTok: <span data-tiktok></span></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <ul>
+            <li><button data-signup>Newsletter</button></li>
+            <li><a href="#" data-ig-link target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="#" data-tiktok-link target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="#" data-mail-link>Email</a></li>
+            <li><a href="#" data-wa-link target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><button data-modal="about">About Us</button></li>
+            <li><button data-modal="join-life">Join Life</button></li>
+            <li><button data-modal="offices">Offices</button></li>
+            <li><button data-modal="stores">Stores</button></li>
+            <li><button data-modal="work-with-us">Work With Us</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Policies</h4>
+          <ul>
+            <li><button data-modal="privacy">Privacy Policy</button></li>
+            <li><button data-modal="purchase-conditions">Purchase Conditions</button></li>
+            <li><button data-modal="gift-card">Gift Card Conditions</button></li>
+            <li><button data-modal="cookies">Cookie Settings</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear"></span> Midstuff. All rights reserved.</span>
+        <span>Reworked thrift, made in small batches.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BAGIAN HTML: CART PANEL ========== -->
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-label="Shopping cart">
+      <div class="cart-head">
+        <h3>Your Cart</h3>
+        <button class="close-btn" id="cartClose" aria-label="Close cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="cart-body" id="cartBody"></div>
+      <div class="cart-foot" id="cartFoot"></div>
+    </aside>
+  </div>
+
+  <!-- ========== BAGIAN HTML: WISHLIST PANEL ========== -->
+  <div class="wishlist-overlay" id="wishlistOverlay" aria-hidden="true">
+    <aside class="wishlist-panel" role="dialog" aria-modal="true" aria-label="Wishlist">
+      <div class="cart-head">
+        <h3>Your Wishlist</h3>
+        <button class="close-btn" id="wishlistClose" aria-label="Close wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="cart-body" id="wishlistBody"></div>
+    </aside>
+  </div>
+
+  <!-- ========== BAGIAN HTML: MODAL UMUM (GENERIK) ========== -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal-box" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ========== BAGIAN HTML: PRODUCT DETAIL MODAL ========== -->
+  <div class="modal-overlay" id="detailOverlay" aria-hidden="true">
+    <div class="modal-box" id="detailBox" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" id="detailClose" aria-label="Close product detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- ========== BAGIAN HTML: SEE MORE MODAL ========== -->
+  <div class="modal-overlay" id="seemoreOverlay" aria-hidden="true">
+    <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="seemoreTitle">
+      <button class="modal-close" id="seemoreClose" aria-label="Close see more">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="modal-pad" id="seemoreContent"></div>
+    </div>
+  </div>
+
+  <!-- ========== BAGIAN HTML: CHECKOUT MODAL ========== -->
+  <div class="modal-overlay" id="checkoutOverlay" aria-hidden="true">
+    <div class="modal-box narrow" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" id="checkoutClose" aria-label="Close checkout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="checkoutContent"></div>
+    </div>
+  </div>
+
+  <!-- ========== BAGIAN HTML: TOAST ========== -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script>
+    /* ========== BAGIAN JAVASCRIPT: CONFIG ========== */
+    const CONFIG = {
+      whatsapp: "628213456789",
+      instagram: "@midstuff",
+      tiktok: "@midstuff",
+      email: "hello@midstuff.com",
+      bank: {
+        name: "Bank Central Asia (BCA)",
+        accountNumber: "1234567890",
+        accountName: "Midstuff"
+      },
+      storeAddress: "Midstuff Studio — Jl. Thrift Rework No. 12, Bandung, Indonesia (pop-up, by appointment)",
+      shippingCost: 15000,
+      signupDiscountPercent: 20
+    };
+
+    /* ========== BAGIAN JAVASCRIPT: DATA PRODUK ========== */
+    const PRODUCTS = [
+      // Layer 1: Boxy Fit Rework (best seller, mixed sleeves)
+      {
+        id: "boxy-1",
+        name: "Boxy Rework Shirt — Faded Indigo",
+        layer: "boxy",
+        price: 189000,
+        size: "M",
+        sleeve: "Long Sleeve",
+        image: "boxy-1.jpeg",
+        desc: "A washed indigo shirt reworked into a clean boxy silhouette. Soft structured cotton with a single chest pocket and a relaxed, easy drape.",
+        stock: 1
+      },
+      {
+        id: "boxy-2",
+        name: "Boxy Rework Shirt — Warm Sand",
+        layer: "boxy",
+        price: 175000,
+        size: "L",
+        sleeve: "Short Sleeve",
+        image: "boxy-2.jpeg",
+        desc: "A warm sand-toned thrift shirt recut into a boxy short-sleeve shape. Fresh top-stitch detailing and a slightly cropped body.",
+        stock: 1
+      },
+      {
+        id: "boxy-3",
+        name: "Boxy Rework Shirt — Olive Twill",
+        layer: "boxy",
+        price: 210000,
+        size: "S",
+        sleeve: "Long Sleeve",
+        image: "boxy-3.jpeg",
+        desc: "Olive twill reworked with a boxy body and a soft point collar. A one-off piece with a clean, structured fall.",
+        stock: 1
+      },
+      {
+        id: "boxy-4",
+        name: "Boxy Rework Shirt — Off-White Poplin",
+        layer: "boxy",
+        price: 165000,
+        size: "XL",
+        sleeve: "Short Sleeve",
+        image: "boxy-4.jpeg",
+        desc: "A crisp off-white poplin shirt reworked into a boxy short-sleeve silhouette. Minimal, light, and easy to rotate every day.",
+        stock: 1
+      },
+
+      // Layer 2: Short Sleeve Boxy Rework
+      {
+        id: "short-1",
+        name: "Short Boxy Shirt — Rust Check",
+        layer: "short",
+        price: 149000,
+        size: "M",
+        sleeve: "Short Sleeve",
+        image: "pendek-1.jpeg",
+        desc: "A rust-check thrift shirt cut into a boxy short-sleeve fit. Warm, textured, and finished with a fresh straight hem.",
+        stock: 1
+      },
+      {
+        id: "short-2",
+        name: "Short Boxy Shirt — Pale Stripe",
+        layer: "short",
+        price: 139000,
+        size: "L",
+        sleeve: "Short Sleeve",
+        image: "pendek-2.jpeg",
+        desc: "Pale pinstripe cotton reworked into a breezy short-sleeve boxy shirt. Lightweight and made for everyday rotation.",
+        stock: 1
+      },
+      {
+        id: "short-3",
+        name: "Short Boxy Shirt — Deep Navy",
+        layer: "short",
+        price: 159000,
+        size: "S",
+        sleeve: "Short Sleeve",
+        image: "pendek-3.jpeg",
+        desc: "Deep navy cotton reworked with a boxy short-sleeve cut and a clean camp collar. Small-batch and one of one.",
+        stock: 1
+      },
+      {
+        id: "short-4",
+        name: "Short Boxy Shirt — Clay Linen",
+        layer: "short",
+        price: 169000,
+        size: "XL",
+        sleeve: "Short Sleeve",
+        image: "pendek-4.jpeg",
+        desc: "Clay-toned linen blend reworked into a boxy short-sleeve shape. Airy, textured, and perfect for warm days.",
+        stock: 1
+      },
+
+      // Layer 3: Long Sleeve Boxy Rework
+      {
+        id: "long-1",
+        name: "Long Boxy Shirt — Ink Cotton",
+        layer: "long",
+        price: 219000,
+        size: "M",
+        sleeve: "Long Sleeve",
+        image: "panjang-1.jpeg",
+        desc: "Ink-toned cotton reworked into a structured long-sleeve boxy shirt. A clean, versatile piece with a soft point collar.",
+        stock: 1
+      },
+      {
+        id: "long-2",
+        name: "Long Boxy Shirt — Ecru Oxford",
+        layer: "long",
+        price: 229000,
+        size: "L",
+        sleeve: "Long Sleeve",
+        image: "panjang-2.jpeg",
+        desc: "Ecru oxford cloth reworked with a boxy body and long sleeves. A quiet, everyday staple with a fresh second life.",
+        stock: 1
+      },
+      {
+        id: "long-3",
+        name: "Long Boxy Shirt — Forest Flannel",
+        layer: "long",
+        price: 249000,
+        size: "S",
+        sleeve: "Long Sleeve",
+        image: "panjang-3.jpeg",
+        desc: "Forest-green flannel reworked into a boxy long-sleeve shirt. Soft, warm, and detailed with a clean straight hem.",
+        stock: 1
+      },
+      {
+        id: "long-4",
+        name: "Long Boxy Shirt — Stone Canvas",
+        layer: "long",
+        price: 239000,
+        size: "XL",
+        sleeve: "Long Sleeve",
+        image: "panjang-4.jpeg",
+        desc: "Stone-toned canvas reworked into a structured long-sleeve boxy shirt. Durable, characterful, and one of one.",
+        stock: 1
+      }
+    ];
+
+    const LAYER_LABELS = {
+      boxy: "Boxy Fit Rework",
+      short: "Short Sleeve Boxy Rework",
+      long: "Long Sleeve Boxy Rework"
+    };
+
+    const SIZE_CHART = [
+      { size: "S", chest: "104 cm", length: "66 cm", sleeve: "58 cm" },
+      { size: "M", chest: "110 cm", length: "68 cm", sleeve: "60 cm" },
+      { size: "L", chest: "116 cm", length: "70 cm", sleeve: "62 cm" },
+      { size: "XL", chest: "122 cm", length: "72 cm", sleeve: "64 cm" }
+    ];
+
+    /* ========== BAGIAN JAVASCRIPT: STATE & HELPERS ========== */
+    const state = {
+      cart: [],
+      wishlist: [],
+      signedUp: false,
+      appliedDiscount: 0
+    };
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    function formatRupiah(n) {
+      return "Rp" + Number(n).toLocaleString("id-ID");
+    }
+
+    function getProduct(id) {
+      return PRODUCTS.find((p) => p.id === id);
+    }
+
+    function isSold(id) {
+      // Produk dianggap sold jika ada di cart (dikunci setelah checkout terkirim)
+      return state.cart.some((it) => it.id === id && it.locked);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("midstuff_cart", JSON.stringify(state.cart));
+        localStorage.setItem("midstuff_wishlist", JSON.stringify(state.wishlist));
+        localStorage.setItem("midstuff_signedup", JSON.stringify(state.signedUp));
+      } catch (e) {
+        /* localStorage bisa gagal di mode privat; abaikan */
+      }
+    }
+
+    function loadState() {
+      try {
+        const c = localStorage.getItem("midstuff_cart");
+        const w = localStorage.getItem("midstuff_wishlist");
+        const s = localStorage.getItem("midstuff_signedup");
+        if (c) state.cart = JSON.parse(c);
+        if (w) state.wishlist = JSON.parse(w);
+        if (s) state.signedUp = JSON.parse(s);
+        if (!Array.isArray(state.cart)) state.cart = [];
+        if (!Array.isArray(state.wishlist)) state.wishlist = [];
+        state.cart = state.cart.filter((it) => getProduct(it.id));
+        state.wishlist = state.wishlist.filter((id) => getProduct(id));
+      } catch (e) {
+        state.cart = [];
+        state.wishlist = [];
+        state.signedUp = false;
+      }
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: PLACEHOLDER GAMBAR ========== */
+    function setupImagePlaceholders() {
+      $$(".ph").forEach((el) => attachImage(el, el.dataset.img, el.dataset.alt));
+      $$("[data-img]").forEach((el) => {
+        if (el.classList.contains("ph")) return;
+        // Jika container belum punya .ph di dalam, buat
+        if (!el.querySelector(".ph")) {
+          const ph = document.createElement("div");
+          ph.className = "ph";
+          ph.dataset.img = el.dataset.img;
+          ph.dataset.alt = el.dataset.alt || "";
+          el.appendChild(ph);
+          attachImage(ph, el.dataset.img, el.dataset.alt);
+        }
+      });
+    }
+
+    function attachImage(phEl, filename, alt) {
+      if (!filename) return;
+      // Tampilkan nama file dulu sebagai placeholder
+      phEl.textContent = filename;
+      phEl.classList.remove("loaded");
+
+      const img = new Image();
+      img.onload = () => {
+        phEl.textContent = "";
+        phEl.classList.add("loaded");
+        const inner = document.createElement("img");
+        inner.src = filename;
+        inner.alt = alt || filename;
+        inner.loading = "lazy";
+        phEl.appendChild(inner);
+      };
+      img.onerror = () => {
+        // Biarkan placeholder teks nama file
+        phEl.textContent = filename;
+        phEl.classList.remove("loaded");
+      };
+      img.src = filename;
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: TOAST ========== */
+    let toastTimer = null;
+    function showToast(msg, variant = "") {
+      const wrap = $("#toastWrap");
+      if (!wrap) return;
+      const t = document.createElement("div");
+      t.className = "toast" + (variant ? " " + variant : "");
+      t.textContent = msg;
+      wrap.appendChild(t);
+      setTimeout(() => {
+        t.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+        t.style.opacity = "0";
+        t.style.transform = "translateY(10px)";
+        setTimeout(() => t.remove(), 320);
+      }, 2600);
+      // Batasi jumlah toast
+      while (wrap.children.length > 3) wrap.removeChild(wrap.firstChild);
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: RENDER PRODUK ========== */
+    function renderAllProductGrids() {
+      ["boxy", "short", "long"].forEach((layer) => {
+        const grid = $("#grid-" + layer);
+        if (!grid) return;
+        const items = PRODUCTS.filter((p) => p.layer === layer);
+        grid.innerHTML = "";
+        items.forEach((p) => grid.appendChild(buildProductCard(p)));
+      });
+    }
+
+    function buildProductCard(p) {
+      const card = document.createElement("article");
+      card.className = "product-card";
+
+      const sold = isSold(p.id);
+      const inWish = state.wishlist.includes(p.id);
+
+      card.innerHTML = `
+        <div class="product-media" data-open-detail="${p.id}" role="button" tabindex="0" aria-label="View ${p.name}">
+          <div class="ph" data-img="${p.image}" data-alt="${p.name}">${p.image}</div>
+          ${sold ? '<div class="sold-tag"><span>SOLD</span></div>' : ""}
+          <button class="product-wish ${inWish ? "active" : ""}" data-wish-toggle="${p.id}" aria-label="${inWish ? "Remove from" : "Add to"} wishlist" aria-pressed="${inWish}">
+            <svg viewBox="0 0 24 24" fill="${inWish ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+        </div>
+        <div class="product-body">
+          <h3 class="product-name">${p.name}</h3>
+          <span class="product-size">Size ${p.size} · ${p.sleeve}</span>
+          <div class="product-foot">
+            <span class="product-price">${formatRupiah(p.price)}</span>
+            <button class="mini-btn" data-add-cart="${p.id}" ${sold ? "disabled" : ""}>${sold ? "Sold" : "Add"}</button>
+          </div>
+        </div>
+      `;
+
+      // Setup gambar setelah elemen masuk DOM
+      const ph = card.querySelector(".ph");
+      attachImage(ph, p.image, p.name);
+      return card;
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: EVENT DELEGATION GLOBAL ========== */
+    document.addEventListener("click", (e) => {
+      const wishToggle = e.target.closest("[data-wish-toggle]");
+      if (wishToggle) {
+        e.stopPropagation();
+        toggleWishlist(wishToggle.dataset.wishToggle);
+        return;
+      }
+
+      const addCart = e.target.closest("[data-add-cart]");
+      if (addCart) {
+        e.stopPropagation();
+        const id = addCart.dataset.addCart;
+        if (isSold(id)) {
+          showToast("This piece is already sold.", "maroon");
+          return;
+        }
+        addToCart(id);
+        return;
+      }
+
+      const openDetail = e.target.closest("[data-open-detail]");
+      if (openDetail) {
+        openProductDetail(openDetail.dataset.openDetail);
+        return;
+      }
+
+      const seeMore = e.target.closest("[data-seemore]");
+      if (seeMore) {
+        openSeeMore(seeMore.dataset.seemore);
+        return;
+      }
+
+      const modalBtn = e.target.closest("[data-modal]");
+      if (modalBtn) {
+        openInfoModal(modalBtn.dataset.modal);
+        return;
+      }
+
+      const signupBtn = e.target.closest("[data-signup]");
+      if (signupBtn) {
+        openSignupModal();
+        return;
+      }
+
+      const scrollBtn = e.target.closest("[data-scroll]");
+      if (scrollBtn) {
+        e.preventDefault();
+        const target = scrollBtn.dataset.target || scrollBtn.getAttribute("href");
+        if (target && target.startsWith("#")) {
+          const el = document.querySelector(target);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          closeMobileNav();
+        }
+        return;
+      }
+
+      if (e.target.closest("[data-open-cart]")) {
+        openCart();
+        closeMobileNav();
+        return;
+      }
+
+      if (e.target.closest("[data-open-wishlist]")) {
+        openWishlist();
+        closeMobileNav();
+        return;
+      }
+    });
+
+    // Aksesibilitas keyboard untuk elemen role button
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const openDetail = e.target.closest("[data-open-detail]");
+        if (openDetail && e.target === openDetail) {
+          e.preventDefault();
+          openProductDetail(openDetail.dataset.openDetail);
+        }
+      }
+    });
+
+    /* ========== BAGIAN JAVASCRIPT: SEARCH ========== */
+    function performSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        showToast("Type a product name to search.", "");
+        return;
+      }
+      const results = PRODUCTS.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.sleeve.toLowerCase().includes(q) ||
+          p.size.toLowerCase() === q ||
+          p.layer.toLowerCase().includes(q)
+      );
+
+      if (!results.length) {
+        openSearchResultsModal(q, []);
+        return;
+      }
+      openSearchResultsModal(q, results);
+    }
+
+    function openSearchResultsModal(query, results) {
+      const box = $("#modalBox");
+      box.classList.add("wide");
+      $("#modalContent").innerHTML = `
+        <div class="modal-pad">
+          <h2 id="modalTitle">Search results for “${escapeHtml(query)}”</h2>
+          ${
+            results.length
+              ? `<div class="see-more-grid" id="searchResultsGrid"></div>`
+              : `<div class="search-msg">No products found for “${escapeHtml(query)}”. Try another keyword like “boxy”, “long”, “short”, or a size.</div>`
+          }
+        </div>
+      `;
+      if (results.length) {
+        const grid = $("#searchResultsGrid");
+        results.forEach((p) => grid.appendChild(buildSearchResultCard(p)));
+      }
+      openModalEl($("#modalOverlay"));
+    }
+
+    function buildSearchResultCard(p) {
+      const card = document.createElement("article");
+      card.className = "product-card";
+      card.innerHTML = `
+        <div class="product-media" data-open-detail="${p.id}" role="button" tabindex="0" aria-label="View ${p.name}">
+          <div class="ph" data-img="${p.image}" data-alt="${p.name}">${p.image}</div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-name">${p.name}</h3>
+          <span class="product-size">Size ${p.size} · ${p.sleeve}</span>
+          <div class="product-foot">
+            <span class="product-price">${formatRupiah(p.price)}</span>
+            <button class="mini-btn" data-open-detail="${p.id}">View</button>
+          </div>
+        </div>
+      `;
+      const ph = card.querySelector(".ph");
+      attachImage(ph, p.image, p.name);
+      return card;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: WISHLIST ========== */
+    function toggleWishlist(id) {
+      const idx = state.wishlist.indexOf(id);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast("Removed from wishlist.", "");
+      } else {
+        state.wishlist.push(id);
+        showToast("Added to wishlist.", "maroon");
+      }
+      saveState();
+      updateBadges();
+      refreshProductCards();
+      if ($("#wishlistOverlay").classList.contains("open")) {
+        renderWishlistPanel();
+      }
+    }
+
+    function refreshProductCards() {
+      // Re-render semua grid agar status wishlist & sold akurat
+      renderAllProductGrids();
+    }
+
+    function updateBadges() {
+      const cartCount = state.cart.reduce((s, it) => s + 1, 0);
+      const wishCount = state.wishlist.length;
+      const cartBadge = $("#cartBadge");
+      const wishBadge = $("#wishlistBadge");
+
+      cartBadge.textContent = cartCount > 99 ? "99+" : String(cartCount);
+      wishBadge.textContent = wishCount > 99 ? "99+" : String(wishCount);
+
+      cartBadge.classList.toggle("hidden", cartCount === 0);
+      wishBadge.classList.toggle("hidden", wishCount === 0);
+    }
+
+    function renderWishlistPanel() {
+      const body = $("#wishlistBody");
+      if (!state.wishlist.length) {
+        body.innerHTML = `
+          <div class="cart-empty">
+            <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span>Your wishlist is empty.<br>Tap the heart on a shirt to save it here.</span>
+          </div>
+        `;
+        return;
+      }
+      body.innerHTML = "";
+      state.wishlist.forEach((id) => {
+        const p = getProduct(id);
+        if (!p) return;
+        const sold = isSold(id);
+        const item = document.createElement("div");
+        item.className = "cart-item";
+        item.innerHTML = `
+          <div class="cart-item-img"><div class="ph" data-img="${p.image}" data-alt="${p.name}">${p.image}</div></div>
+          <div class="cart-item-info">
+            <span class="cart-item-name">${p.name}</span>
+            <span class="cart-item-meta">Size ${p.size} · ${p.sleeve}</span>
+            <span class="cart-item-price">${formatRupiah(p.price)}</span>
+          </div>
+          <button class="remove-item" data-wish-toggle="${p.id}" aria-label="Remove from wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+          <button class="mini-btn" data-wish-move="${p.id}" ${sold ? "disabled" : ""}>${sold ? "Sold" : "To Cart"}</button>
+        `;
+        const ph = item.querySelector(".ph");
+        attachImage(ph, p.image, p.name);
+        body.appendChild(item);
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const moveBtn = e.target.closest("[data-wish-move]");
+      if (moveBtn) {
+        const id = moveBtn.dataset.wishMove;
+        if (isSold(id)) {
+          showToast("This piece is already sold.", "maroon");
+          return;
+        }
+        const inCart = state.cart.some((it) => it.id === id);
+        if (inCart) {
+          showToast("Already in your cart.", "");
+          return;
+        }
+        state.wishlist = state.wishlist.filter((x) => x !== id);
+        addToCart(id, true);
+        saveState();
+        renderWishlistPanel();
+        refreshProductCards();
+        updateBadges();
+      }
+    });
+
+    /* ========== BAGIAN JAVASCRIPT: CART ========== */
+    function addToCart(id, fromWishlist = false) {
+      const p = getProduct(id);
+      if (!p) return;
+      if (isSold(id)) {
+        showToast("This piece is already sold.", "maroon");
+        return;
+      }
+      if (state.cart.some((it) => it.id === id)) {
+        showToast("This one-of-one piece is already in your cart.", "maroon");
+        return;
+      }
+      state.cart.push({ id, locked: false });
+      saveState();
+      updateBadges();
+      renderCartPanel();
+      refreshProductCards();
+      showToast(fromWishlist ? "Moved to cart." : "Added to cart.", "green");
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter((it) => it.id !== id);
+      saveState();
+      updateBadges();
+      renderCartPanel();
+      refreshProductCards();
+      showToast("Removed from cart.", "");
+    }
+
+    function renderCartPanel() {
+      const body = $("#cartBody");
+      const foot = $("#cartFoot");
+      const count = state.cart.length;
+
+      if (!count) {
+        body.innerHTML = `
+          <div class="cart-empty">
+            <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Your cart is empty.<br>Every piece is one of one — once it's gone, it's gone.</span>
+            <button class="btn btn-primary" data-scroll data-target="#browse-finds">Browse Finds</button>
+          </div>
+        `;
+        foot.innerHTML = "";
+        return;
+      }
+
+      body.innerHTML = "";
+      state.cart.forEach((it) => {
+        const p = getProduct(it.id);
+        if (!p) return;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="cart-item-img"><div class="ph" data-img="${p.image}" data-alt="${p.name}">${p.image}</div></div>
+          <div class="cart-item-info">
+            <span class="cart-item-name">${p.name}</span>
+            <span class="cart-item-meta">Size ${p.size} · ${p.sleeve} · Qty 1 (one-of-one)</span>
+            <span class="cart-item-price">${formatRupiah(p.price)}</span>
+          </div>
+          <button class="remove-item" data-remove-cart="${p.id}" aria-label="Remove ${p.name} from cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        `;
+        const ph = row.querySelector(".ph");
+        attachImage(ph, p.image, p.name);
+        body.appendChild(row);
+      });
+
+      const subtotal = state.cart.reduce((s, it) => {
+        const p = getProduct(it.id);
+        return s + (p ? p.price : 0);
+      }, 0);
+      const discountPct = state.signedUp ? CONFIG.signupDiscountPercent : 0;
+      const discountAmt = Math.round((subtotal * discountPct) / 100);
+      const shipping = CONFIG.shippingCost;
+      const total = subtotal - discountAmt + shipping;
+
+      foot.innerHTML = `
+        <div class="summary-row"><span>Subtotal</span><span>${formatRupiah(subtotal)}</span></div>
+        ${discountPct ? `<div class="summary-row discount"><span>Sign-up discount (${discountPct}%)</span><span>− ${formatRupiah(discountAmt)}</span></div>` : ""}
+        <div class="summary-row"><span>Shipping</span><span>${formatRupiah(shipping)}</span></div>
+        <div class="summary-row total"><span>Total</span><span>${formatRupiah(total)}</span></div>
+        <button class="btn btn-primary btn-block" id="checkoutBtn" style="margin-top:10px">Checkout</button>
+      `;
+
+      $("#checkoutBtn").addEventListener("click", openCheckout);
+    }
+
+    document.addEventListener("click", (e) => {
+      const rm = e.target.closest("[data-remove-cart]");
+      if (rm) {
+        removeFromCart(rm.dataset.removeCart);
+      }
+    });
+
+    /* ========== BAGIAN JAVASCRIPT: PANEL OPEN/CLOSE ========== */
+    function openCart() {
+      renderCartPanel();
+      $("#cartOverlay").classList.add("open");
+      $("#cartOverlay").setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      $("#cartOverlay").classList.remove("open");
+      $("#cartOverlay").setAttribute("aria-hidden", "true");
+      if (!anyOverlayOpen()) document.body.style.overflow = "";
+    }
+
+    function openWishlist() {
+      renderWishlistPanel();
+      $("#wishlistOverlay").classList.add("open");
+      $("#wishlistOverlay").setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeWishlist() {
+      $("#wishlistOverlay").classList.remove("open");
+      $("#wishlistOverlay").setAttribute("aria-hidden", "true");
+      if (!anyOverlayOpen()) document.body.style.overflow = "";
+    }
+
+    function openMobileNav() {
+      $("#mobileNav").classList.add("open");
+      $("#mobileNav").setAttribute("aria-hidden", "false");
+    }
+
+    function closeMobileNav() {
+      $("#mobileNav").classList.remove("open");
+      $("#mobileNav").setAttribute("aria-hidden", "true");
+    }
+
+    function anyOverlayOpen() {
+      return (
+        $("#cartOverlay").classList.contains("open") ||
+        $("#wishlistOverlay").classList.contains("open") ||
+        $("#modalOverlay").classList.contains("open") ||
+        $("#detailOverlay").classList.contains("open") ||
+        $("#seemoreOverlay").classList.contains("open") ||
+        $("#checkoutOverlay").classList.contains("open")
+      );
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: MODAL GENERIK ========== */
+    function openModalEl(overlay) {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModalEl(overlay) {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      if (!anyOverlayOpen()) document.body.style.overflow = "";
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: PRODUCT DETAIL MODAL ========== */
+    function openProductDetail(id) {
+      const p = getProduct(id);
+      if (!p) return;
+      const sold = isSold(id);
+      const inWish = state.wishlist.includes(id);
+      const inCart = state.cart.some((it) => it.id === id);
+
+      $("#detailContent").innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-media">
+            <div class="ph" data-img="${p.image}" data-alt="${p.name}">${p.image}</div>
+          </div>
+          <div class="detail-info">
+            <h2 id="detailTitle">${p.name}</h2>
+            <span class="detail-price">${formatRupiah(p.price)}</span>
+            <div class="detail-meta">
+              <span class="pill">Size ${p.size}</span>
+              <span class="pill">${p.sleeve}</span>
+              <span class="pill">${sold ? "Sold" : "In stock · 1 of 1"}</span>
+            </div>
+            <p class="detail-desc">${p.desc}</p>
+
+            <details class="size-chart">
+              <summary>Size chart</summary>
+              <table>
+                <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Sleeve</th></tr></thead>
+                <tbody>
+                  ${SIZE_CHART.map(
+                    (r) =>
+                      `<tr><td>${r.size}</td><td>${r.chest}</td><td>${r.length}</td><td>${r.sleeve}</td></tr>`
+                  ).join("")}
+                </tbody>
+              </table>
+            </details>
+
+            <div class="detail-actions">
+              <div class="row">
+                <button class="btn btn-primary" data-detail-add="${p.id}" ${sold || inCart ? "disabled" : ""}>
+                  ${sold ? "Sold" : inCart ? "In Cart" : "Add to Cart"}
+                </button>
+                <button class="btn btn-dark" data-detail-buy="${p.id}" ${sold || inCart ? "disabled" : ""}>
+                  ${sold ? "Sold" : inCart ? "In Cart" : "Buy Now"}
+                </button>
+              </div>
+              <button class="btn btn-outline" data-detail-wish="${p.id}">
+                ${inWish ? "Remove from Wishlist" : "Add to Wishlist"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      const ph = $("#detailContent .ph");
+      attachImage(ph, p.image, p.name);
+
+      // Bind tombol khusus detail
+      const addBtn = $("#detailContent [data-detail-add]");
+      if (addBtn) {
+        addBtn.addEventListener("click", () => {
+          addToCart(p.id);
+          openProductDetail(p.id); // refresh tampilan
+        });
+      }
+      const buyBtn = $("#detailContent [data-detail-buy]");
+      if (buyBtn) {
+        buyBtn.addEventListener("click", () => {
+          addToCart(p.id);
+          closeModalEl($("#detailOverlay"));
+          openCheckout();
+        });
+      }
+      const wishBtn = $("#detailContent [data-detail-wish]");
+      if (wishBtn) {
+        wishBtn.addEventListener("click", () => {
+          toggleWishlist(p.id);
+          openProductDetail(p.id); // refresh
+        });
+      }
+
+      openModalEl($("#detailOverlay"));
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: SEE MORE MODAL (FILTER) ========== */
+    function openSeeMore(layer) {
+      const all = PRODUCTS.filter((p) => p.layer === layer);
+      $("#seemoreContent").innerHTML = `
+        <h2 id="seemoreTitle">${LAYER_LABELS[layer] || "Collection"}</h2>
+        <p class="sub" style="color:var(--gray);font-size:0.9rem;margin-bottom:18px">Every piece is one of one. Filter by size and sort by price.</p>
+        <div class="filter-bar">
+          <label for="filterSize">Size</label>
+          <select id="filterSize">
+            <option value="">All sizes</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+          <label for="sortPrice" style="margin-left:8px">Sort</label>
+          <select id="sortPrice">
+            <option value="">Default</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+        <div class="see-more-grid" id="seemoreGrid"></div>
+      `;
+
+      const grid = $("#seemoreGrid");
+      const sizeSel = $("#filterSize");
+      const sortSel = $("#sortPrice");
+
+      function render() {
+        let items = all.slice();
+        const size = sizeSel.value;
+        const sort = sortSel.value;
+        if (size) items = items.filter((p) => p.size === size);
+        if (sort === "low") items.sort((a, b) => a.price - b.price);
+        if (sort === "high") items.sort((a, b) => b.price - a.price);
+
+        grid.innerHTML = "";
+        if (!items.length) {
+          grid.innerHTML = `<div class="search-msg">No products match this filter.</div>`;
+          return;
+        }
+        items.forEach((p) => grid.appendChild(buildProductCard(p)));
+      }
+
+      sizeSel.addEventListener("change", render);
+      sortSel.addEventListener("change", render);
+      render();
+      openModalEl($("#seemoreOverlay"));
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: INFO MODAL (FOOTER, ABOUT, DLL) ========== */
+    const INFO_CONTENT = {
+      about: {
+        title: "About Midstuff",
+        body: `
+          <p>Midstuff takes preloved shirts and reworks them into structured boxy silhouettes with long and short sleeves. Every piece starts with existing garments, giving quality fabrics a second life through thoughtful adjustments, creative detailing, and an easy everyday fit.</p>
+          <p>We source thrift shirts one by one, inspect the fabric, and rework them in small batches. Because each shirt is a single original garment, every rework is one of one — once it's sold, it won't come back.</p>
+          <p>Our slogan is simple: <strong>one-of-a-kind / reworked</strong>. Clean proportions, fresh details, and small-batch character for everyday rotation.</p>
+        `
+      },
+      "join-life": {
+        title: "Join Life",
+        body: `
+          <p>Join Life is our commitment to giving existing garments a longer, more thoughtful life. By reworking thrift finds instead of producing new fabric, we reduce waste and keep quality shirts in rotation.</p>
+          <p>Every Midstuff piece is inspected, cleaned, and reworked by hand. Small imperfections are part of the character — they're what makes each shirt one of one.</p>
+        `
+      },
+      offices: {
+        title: "Offices",
+        body: `
+          <p>Midstuff works from a small studio in Bandung, Indonesia. Our team handles sourcing, rework, and quality checks in-house.</p>
+          <p><strong>Studio address:</strong><br>${CONFIG.storeAddress}</p>
+          <p>Visits are by appointment only. Message us on WhatsApp to arrange a time.</p>
+        `
+      },
+      stores: {
+        title: "Stores",
+        body: `
+          <p>Our online store is always open. We also run pop-up offline store sales a few times a year, where you can try pieces in person and meet the community.</p>
+          <p><strong>Current pop-up:</strong><br>${CONFIG.storeAddress}</p>
+          <p>Follow us on Instagram ${CONFIG.instagram} and TikTok ${CONFIG.tiktok} for pop-up dates and locations.</p>
+        `
+      },
+      "work-with-us": {
+        title: "Work With Us",
+        body: `
+          <p>We're a small team of thrift lovers, makers, and detail obsessives. We occasionally look for help with sourcing, rework, photography, and content.</p>
+          <p>To introduce yourself, email us at <a href="mailto:${CONFIG.email}" style="color:var(--maroon);font-weight:600;text-decoration:underline">${CONFIG.email}</a> with a short note and links to your work.</p>
+        `
+      },
+      privacy: {
+        title: "Privacy Policy",
+        body: `
+          <p>We only collect the information needed to process your order: your name, phone number, and shipping address. This information is used solely to fulfil your purchase and is shared with our shipping partner.</p>
+          <p>Cart and wishlist data is stored locally in your browser (localStorage). We do not sell your personal data.</p>
+          <p>To request deletion of your data, email <a href="mailto:${CONFIG.email}" style="color:var(--maroon);font-weight:600;text-decoration:underline">${CONFIG.email}</a>.</p>
+        `
+      },
+      "purchase-conditions": {
+        title: "Purchase Conditions",
+        body: `
+          <p>Every Midstuff piece is one of one. Once an item is sold, it is marked as <strong>Sold</strong> and cannot be reordered.</p>
+          <p>Prices are listed in Indonesian Rupiah (IDR). Shipping is a flat ${formatRupiah(CONFIG.shippingCost)} per order. Sign-up discount of ${CONFIG.signupDiscountPercent}% applies once per account.</p>
+          <p>Because pieces are reworked from thrift garments, minor signs of wear are part of the character. We describe each piece as accurately as possible.</p>
+        `
+      },
+      "gift-card": {
+        title: "Gift Card Conditions",
+        body: `
+          <p>Gift cards are digital and sent by email. They can be used on any Midstuff piece and are valid for 12 months from the date of issue.</p>
+          <p>Gift cards cannot be exchanged for cash. If your order total is lower than the gift card value, the remaining balance stays on the card.</p>
+        `
+      },
+      cookies: {
+        title: "Cookie Settings",
+        body: `
+          <p>We use minimal browser storage to keep your cart and wishlist available between visits. This data stays on your device and is not shared with third parties.</p>
+          <p>You can clear this data at any time through your browser settings. Clearing it will empty your cart and wishlist.</p>
+          <p>For questions, email <a href="mailto:${CONFIG.email}" style="color:var(--maroon);font-weight:600;text-decoration:underline">${CONFIG.email}</a>.</p>
+        `
+      },
+      newdrop: {
+        title: "New Drop",
+        body: `
+          <p>Our latest drop is a small run of one-of-one reworks — mixed sleeves, fresh proportions, and new details from the worktable.</p>
+          <p>New pieces are added in small batches. Because each shirt is a single original garment, there are no restocks. If you see something you like, it's worth grabbing it.</p>
+          <p>Browse the full collection above or follow us on Instagram ${CONFIG.instagram} for drop announcements.</p>
+        `
+      },
+      community: {
+        title: "Join Our Community And Offline Store Sale",
+        body: `
+          <p>Our community is made up of thrift lovers, makers, and people who care about giving clothes a second life. We host offline store sales and small meetups where you can try pieces in person.</p>
+          <p><strong>Upcoming pop-up:</strong><br>${CONFIG.storeAddress}</p>
+          <p>To get updates, sign up for our newsletter or follow us on Instagram ${CONFIG.instagram} and TikTok ${CONFIG.tiktok}.</p>
+          <button class="btn btn-primary" data-signup style="margin-top:8px">Join the newsletter</button>
+        `
+      }
+    };
+
+    function openInfoModal(key) {
+      const data = INFO_CONTENT[key];
+      if (!data) return;
+      $("#modalContent").innerHTML = `
+        <div class="modal-pad">
+          <h2 id="modalTitle">${data.title}</h2>
+          ${data.body}
+        </div>
+      `;
+      const box = $("#modalBox");
+      box.classList.remove("wide");
+      box.classList.add("narrow");
+      openModalEl($("#modalOverlay"));
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: SIGNUP MODAL ========== */
+    function openSignupModal() {
+      $("#modalContent").innerHTML = `
+        <div class="modal-pad">
+          <h2 id="modalTitle">Sign up & get ${CONFIG.signupDiscountPercent}% off</h2>
+          <p>Join the Midstuff newsletter for new drops, restocks, and community updates. Your first order gets ${CONFIG.signupDiscountPercent}% off — applied automatically at checkout after you sign up.</p>
+          <div class="signup-highlight">Discount: ${CONFIG.signupDiscountPercent}% off your first order (once per account)</div>
+          ${
+            state.signedUp
+              ? `<p style="color:#2E7D32;font-weight:700">You're already signed up. Your discount is active in the cart.</p>`
+              : `
+              <form class="checkout-form" id="signupForm" novalidate>
+                <div class="field" id="signupEmailField">
+                  <label for="signupEmail">Email address</label>
+                  <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" />
+                  <span class="err" id="signupEmailErr">Please enter a valid email address.</span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign Up & Activate Discount</button>
+              </form>
+            `
+          }
+          <p class="checkout-note">This is a simulation — no real email is sent and no account is created on a server. Your sign-up status is stored in your browser.</p>
+        </div>
+      `;
+      const box = $("#modalBox");
+      box.classList.remove("wide");
+      box.classList.add("narrow");
+      openModalEl($("#modalOverlay"));
+
+      const form = $("#signupForm");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = $("#signupEmail").value.trim();
+          const field = $("#signupEmailField");
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            field.classList.add("invalid");
+            $("#signupEmailErr").textContent = "Please enter a valid email address.";
+            return;
+          }
+          field.classList.remove("invalid");
+          state.signedUp = true;
+          saveState();
+          renderCartPanel();
+          showToast("Signed up! Your 20% discount is now active.", "green");
+          openSignupModal(); // refresh modal
+        });
+      }
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: CHECKOUT ========== */
+    function openCheckout() {
+      if (!state.cart.length) {
+        showToast("Your cart is empty.", "maroon");
+        return;
+      }
+      closeCart();
+      renderCheckoutForm();
+      openModalEl($("#checkoutOverlay"));
+    }
+
+    function renderCheckoutForm() {
+      const subtotal = state.cart.reduce((s, it) => {
+        const p = getProduct(it.id);
+        return s + (p ? p.price : 0);
+      }, 0);
+      const discountPct = state.signedUp ? CONFIG.signupDiscountPercent : 0;
+      const discountAmt = Math.round((subtotal * discountPct) / 100);
+      const shipping = CONFIG.shippingCost;
+      const total = subtotal - discountAmt + shipping;
+
+      $("#checkoutContent").innerHTML = `
+        <div class="modal-pad">
+          <h2 id="checkoutTitle">Checkout</h2>
+          <p style="margin-bottom:14px">Fill in your details. Your order will be sent to us via WhatsApp for confirmation.</p>
+          <form class="checkout-form" id="checkoutForm" novalidate>
+            <div class="field" id="fName">
+              <label for="coName">Full name</label>
+              <input type="text" id="coName" placeholder="Your name" autocomplete="name" />
+              <span class="err">Please enter your full name.</span>
+            </div>
+            <div class="field" id="fPhone">
+              <label for="coPhone">Phone / WhatsApp number</label>
+              <input type="tel" id="coPhone" placeholder="08xxxxxxxxxx" autocomplete="tel" />
+              <span class="err">Please enter a valid phone number (min. 9 digits).</span>
+            </div>
+            <div class="field" id="fAddress">
+              <label for="coAddress">Shipping address</label>
+              <textarea id="coAddress" rows="3" placeholder="Street, number, city, postal code" autocomplete="street-address"></textarea>
+              <span class="err">Please enter your shipping address.</span>
+            </div>
+            <div class="field" id="fPayment">
+              <label for="coPayment">Payment method</label>
+              <select id="coPayment">
+                <option value="">Select payment method</option>
+                <option value="Transfer">Bank Transfer (${CONFIG.bank.name})</option>
+                <option value="QRIS">QRIS</option>
+                <option value="COD">Cash on Delivery (COD)</option>
+              </select>
+              <span class="err">Please choose a payment method.</span>
+            </div>
+
+            <div class="checkout-summary">
+              <div class="summary-row"><span>Subtotal</span><span>${formatRupiah(subtotal)}</span></div>
+              ${discountPct ? `<div class="summary-row discount"><span>Sign-up discount (${discountPct}%)</span><span>− ${formatRupiah(discountAmt)}</span></div>` : ""}
+              <div class="summary-row"><span>Shipping</span><span>${formatRupiah(shipping)}</span></div>
+              <div class="summary-row total"><span>Total</span><span>${formatRupiah(total)}</span></div>
+            </div>
+
+            <p class="checkout-note">This is a simulation. No real payment is processed. Your order summary will open in WhatsApp for confirmation.</p>
+            <button type="submit" class="btn btn-primary btn-block">Send Order via WhatsApp</button>
+          </form>
+        </div>
+      `;
+
+      const form = $("#checkoutForm");
+      form.addEventListener("submit", handleCheckoutSubmit);
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const name = $("#coName").value.trim();
+      const phone = $("#coPhone").value.trim();
+      const address = $("#coAddress").value.trim();
+      const payment = $("#coPayment").value;
+
+      let valid = true;
+
+      const fName = $("#fName");
+      if (name.length < 2) { fName.classList.add("invalid"); valid = false; } else fName.classList.remove("invalid");
+
+      const fPhone = $("#fPhone");
+      const phoneDigits = phone.replace(/\D/g, "");
+      if (phoneDigits.length < 9) { fPhone.classList.add("invalid"); valid = false; } else fPhone.classList.remove("invalid");
+
+      const fAddress = $("#fAddress");
+      if (address.length < 8) { fAddress.classList.add("invalid"); valid = false; } else fAddress.classList.remove("invalid");
+
+      const fPayment = $("#fPayment");
+      if (!payment) { fPayment.classList.add("invalid"); valid = false; } else fPayment.classList.remove("invalid");
+
+      if (!valid) {
+        showToast("Please complete the highlighted fields.", "maroon");
+        return;
+      }
+
+      // Hitung ringkasan
+      const subtotal = state.cart.reduce((s, it) => {
+        const p = getProduct(it.id);
+        return s + (p ? p.price : 0);
+      }, 0);
+      const discountPct = state.signedUp ? CONFIG.signupDiscountPercent : 0;
+      const discountAmt = Math.round((subtotal * discountPct) / 100);
+      const shipping = CONFIG.shippingCost;
+      const total = subtotal - discountAmt + shipping;
+      const orderId = "MS-" + Date.now().toString().slice(-8);
+
+      const itemsText = state.cart
+        .map((it) => {
+          const p = getProduct(it.id);
+          return p ? `• ${p.name} (Size ${p.size}) — ${formatRupiah(p.price)}` : "";
+        })
+        .filter(Boolean)
+        .join("\n");
+
+      const waMsg =
+        `*NEW ORDER — Midstuff*\n\n` +
+        `Order ID: ${orderId}\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Address: ${address}\n` +
+        `Payment: ${payment}\n\n` +
+        `*Items:*\n${itemsText}\n\n` +
+        `Subtotal: ${formatRupiah(subtotal)}\n` +
+        (discountPct ? `Discount (${discountPct}%): -${formatRupiah(discountAmt)}\n` : "") +
+        `Shipping: ${formatRupiah(shipping)}\n` +
+        `*Total: ${formatRupiah(total)}*\n\n` +
+        `Please confirm this order. Thank you!`;
+
+      const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(waMsg)}`;
+      window.open(waUrl, "_blank");
+
+      // Tampilkan halaman sukses (simulasi)
+      showCheckoutSuccess(orderId, name, total);
+    }
+
+    function showCheckoutSuccess(orderId, name, total) {
+      $("#checkoutContent").innerHTML = `
+        <div class="success-box">
+          <div class="check-circle">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h2 id="checkoutTitle">Order sent to WhatsApp</h2>
+          <span class="order-id">${orderId}</span>
+          <p>Thanks, ${escapeHtml(name)}! Your order summary has been opened in WhatsApp. Send the message to confirm your order.</p>
+          <p><strong>Total: ${formatRupiah(total)}</strong></p>
+          <p class="checkout-note">This is a simulation. No real payment has been processed. Your items are marked as sold only after you press the button below.</p>
+          <div class="actions">
+            <button class="btn btn-primary btn-block" id="markSentBtn">Pesanan sudah terkirim</button>
+            <button class="btn btn-outline btn-block" id="successCloseBtn">Keep Browsing</button>
+          </div>
+        </div>
+      `;
+
+      $("#markSentBtn").addEventListener("click", () => {
+        // Tandai item sebagai sold (locked di cart → isSold)
+        state.cart.forEach((it) => {
+          it.locked = true;
+        });
+        saveState();
+        // Kosongkan cart, item tetap "sold" karena tercatat di soldItems lokal
+        const soldIds = state.cart.map((it) => it.id);
+        try {
+          const prev = JSON.parse(localStorage.getItem("midstuff_sold") || "[]");
+          const merged = Array.from(new Set([...prev, ...soldIds]));
+          localStorage.setItem("midstuff_sold", JSON.stringify(merged));
+        } catch (e) {
+          /* ignore */
+        }
+        state.cart = [];
+        saveState();
+        updateBadges();
+        renderCartPanel();
+        refreshProductCards();
+        showToast("Thank you! Your order is confirmed and items marked as sold.", "green");
+        closeModalEl($("#checkoutOverlay"));
+      });
+
+      $("#successCloseBtn").addEventListener("click", () => {
+        closeModalEl($("#checkoutOverlay"));
+      });
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: SOLD ITEMS DARI LOCALSTORAGE ========== */
+    function loadSoldItems() {
+      try {
+        const sold = JSON.parse(localStorage.getItem("midstuff_sold") || "[]");
+        // Terapkan ke cart sebagai locked agar isSold() bekerja
+        sold.forEach((id) => {
+          if (!state.cart.some((it) => it.id === id)) {
+            state.cart.push({ id, locked: true });
+          }
+        });
+      } catch (e) {
+        /* ignore */
+      }
+    }
+
+    /* ========== BAGIAN JAVASCRIPT: INIT & BINDINGS ========== */
+    function bindStaticEvents() {
+      // Announcement bar → signup modal
+      const ann = $("#announceBar");
+      ann.addEventListener("click", openSignupModal);
+      ann.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openSignupModal();
+        }
+      });
+
+      // Header buttons
+      $("#cartBtn").addEventListener("click", openCart);
+      $("#wishlistBtn").addEventListener("click", openWishlist);
+      $("#hamburgerBtn").addEventListener("click", openMobileNav);
+      $("#mobileNavClose").addEventListener("click", closeMobileNav);
+
+      // Search
+      $("#searchBtn").addEventListener("click", () => performSearch($("#searchInput").value));
+      $("#searchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          performSearch(e.target.value);
+        }
+      });
+      $("#mobileSearchBtn").addEventListener("click", () => {
+        performSearch($("#mobileSearchInput").value);
+        closeMobileNav();
+      });
+      $("#mobileSearchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          performSearch(e.target.value);
+          closeMobileNav();
+        }
+      });
+
+      // Cart close & overlay click
+      $("#cartClose").addEventListener("click", closeCart);
+      $("#cartOverlay").addEventListener("click", (e) => {
+        if (e.target === $("#cartOverlay")) closeCart();
+      });
+
+      // Wishlist close & overlay click
+      $("#wishlistClose").addEventListener("click", closeWishlist);
+      $("#wishlistOverlay").addEventListener("click", (e) => {
+        if (e.target === $("#wishlistOverlay")) closeWishlist();
+      });
+
+      // Mobile nav overlay click
+      $("#mobileNav").addEventListener("click", (e) => {
+        if (e.target === $("#mobileNav")) closeMobileNav();
+      });
+
+      // Modal generic close
+      $("#modalClose").addEventListener("click", () => closeModalEl($("#modalOverlay")));
+      $("#modalOverlay").addEventListener("click", (e) => {
+        if (e.target === $("#modalOverlay")) closeModalEl($("#modalOverlay"));
+      });
+
+      // Detail modal close
+      $("#detailClose").addEventListener("click", () => closeModalEl($("#detailOverlay")));
+      $("#detailOverlay").addEventListener("click", (e) => {
+        if (e.target === $("#detailOverlay")) closeModalEl($("#detailOverlay"));
+      });
+
+      // See more modal close
+      $("#seemoreClose").addEventListener("click", () => closeModalEl($("#seemoreOverlay")));
+      $("#seemoreOverlay").addEventListener("click", (e) => {
+        if (e.target === $("#seemoreOverlay")) closeModalEl($("#seemoreOverlay"));
+      });
+
+      // Checkout modal close
+      $("#checkoutClose").addEventListener("click", () => closeModalEl($("#checkoutOverlay")));
+      $("#checkoutOverlay").addEventListener("click", (e) => {
+        if (e.target === $("#checkoutOverlay")) closeModalEl($("#checkoutOverlay"));
+      });
+
+      // Esc untuk semua overlay
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if ($("#cartOverlay").classList.contains("open")) closeCart();
+          if ($("#wishlistOverlay").classList.contains("open")) closeWishlist();
+          if ($("#mobileNav").classList.contains("open")) closeMobileNav();
+          if ($("#modalOverlay").classList.contains("open")) closeModalEl($("#modalOverlay"));
+          if ($("#detailOverlay").classList.contains("open")) closeModalEl($("#detailOverlay"));
+          if ($("#seemoreOverlay").classList.contains("open")) closeModalEl($("#seemoreOverlay"));
+          if ($("#checkoutOverlay").classList.contains("open")) closeModalEl($("#checkoutOverlay"));
+        }
+      });
+
+      // Footer year
+      $("#footerYear").textContent = new Date().getFullYear();
+
+      // Isi kontak dari CONFIG
+      $$("[data-wa-number]").forEach((el) => (el.textContent = "+" + CONFIG.whatsapp));
+      $$("[data-mail]").forEach((el) => (el.textContent = CONFIG.email));
+      $$("[data-ig]").forEach((el) => (el.textContent = CONFIG.instagram));
+      $$("[data-tiktok]").forEach((el) => (el.textContent = CONFIG.tiktok));
+
+      // Set href untuk link kontak
+      const waHref = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hi Midstuff, I'd like to ask about your reworked shirts.");
+      $$("[data-wa-link]").forEach((a) => {
+        a.href = waHref;
+        a.target = "_blank";
+        a.rel = "noopener";
+      });
+      $$("[data-mail-link]").forEach((a) => {
+        a.href = "mailto:" + CONFIG.email;
+      });
+      $$("[data-ig-link]").forEach((a) => {
+        a.href = "https://instagram.com/" + CONFIG.instagram.replace("@", "");
+        a.target = "_blank";
+        a.rel = "noopener";
+      });
+      $$("[data-tiktok-link]").forEach((a) => {
+        a.href = "https://tiktok.com/@" + CONFIG.tiktok.replace("@", "");
+        a.target = "_blank";
+        a.rel = "noopener";
+      });
+    }
+
+    function init() {
+      loadState();
+      loadSoldItems();
+      setupImagePlaceholders();
+      bindStaticEvents();
+      renderAllProductGrids();
+      renderCartPanel();
+      renderWishlistPanel();
+      updateBadges();
+      // Atur ulang state cart agar item sold tetap tampil sold
+      refreshProductCards();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
